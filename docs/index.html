@@ -34,7 +34,7 @@ body{
 }
 button{font:inherit;color:inherit}
 svg.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
-/* ===== 侧栏：磁带盒 ===== */
+/* ===== 侧栏：文件夹列表 ===== */
 #side{width:272px;flex:none;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column}
 .brand{display:flex;align-items:baseline;gap:9px;padding:20px 18px 2px}
 .brand h1{margin:0;font:600 21px/1.25 var(--serif);letter-spacing:3px}
@@ -50,40 +50,20 @@ svg.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;str
 #addFilesBtn{margin:0 14px 10px;display:none;background:transparent;border:1px dashed var(--line2);color:var(--ink2);border-radius:9px;padding:7px 10px;cursor:pointer;font-size:12px}
 #addFilesBtn:hover{border-color:var(--accent);color:var(--accent)}
 #albumList{flex:1;overflow:auto;padding:8px 12px 12px;perspective:600px}
-/* 磁带卡：复古卡带造型 + 左侧抽出删除（侧滑手势） */
+/* 文件夹卡：简洁样式，右上角删除按钮 */
 .tcard-wrap{position:relative;margin-bottom:10px}
-.tcard-del{position:absolute;inset:0;left:0;width:76px;background:#8C2F22;border-radius:12px 12px 12px 12px;color:#FBEDE3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;opacity:0;transition:opacity .15s;z-index:1}
-.tcard-wrap.dragging .tcard-del{opacity:1}
-.tcard-del svg{width:18px;height:18px}
-.tcard{position:relative;z-index:2;background:var(--paper);border:2px solid #2B2419;border-radius:12px;padding:8px 12px 7px;cursor:pointer;transition:transform .18s;box-shadow:0 2px 0 rgba(43,36,25,.14);will-change:transform}
-.tcard:active{transform:scale(.985)}
-.tcard.sel{background:var(--accent-soft);border-color:var(--accent-2);box-shadow:0 3px 0 var(--accent-2)}
-.tcard .t-top{display:flex;align-items:center;gap:8px}
-.tcard .t-holes{display:flex;gap:3px;flex:none}
-.tcard .t-holes i{width:6px;height:6px;border-radius:50%;background:rgba(43,36,25,.16)}
+.tcard{position:relative;background:var(--raise);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;transition:border-color .15s}
+.tcard:active{transform:scale(.99)}
+.tcard.sel{border-color:var(--accent-2);background:var(--accent-soft)}
+.tcard .t-top{display:flex;align-items:center;gap:9px}
+.tcard .t-ico{flex:none;color:var(--accent-2);display:flex;align-items:center}
+.tcard .t-ico svg{width:20px;height:20px}
 .tcard .t-del{flex:none;width:30px;height:30px;border:1.5px solid #B4432B;background:#FBF3E2;color:#B4432B;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
-.tcard .t-del:hover{background:#B4432B;color:#FBF3E2}
+.tcard .t-del:hover{background:#B4432B;color:#FBEDE3}
 .tcard .t-del:active{transform:scale(.92)}
 .tcard .t-del svg{width:14px;height:14px}
-.tcard .t-n{flex:1;min-width:0;font:600 14px/1.3 var(--serif);letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tcard .t-mid{display:flex;gap:8px;align-items:center;margin-top:5px}
-.tcard .t-reels{flex:none;display:flex;gap:6px}
-.tcard .t-reels i{width:14px;height:14px;border-radius:50%;border:2px solid #2B2419;background:#FBF3E2;display:block}
-.tcard.sel .t-reels i{border-color:var(--accent-2);animation:reelspin 3.4s linear infinite}
-.tcard .t-sub{flex:1;min-width:0;font-size:10.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tcard .t-rabbit{flex:none;width:34px;height:12px;border:2px solid #2B2419;border-radius:2px;position:relative;background:#FBF3E2}
-.tcard .t-rabbit:before{content:"";position:absolute;left:6px;right:6px;top:2px;bottom:2px;background:#8C4A22;border-radius:1px}
-/* 磁带内曲目（展开态） */
-.t-tracks{display:none;margin-top:6px;background:#FFFBF0;border:1px dashed var(--line2);border-radius:9px;padding:6px 10px}
-.t-track{display:flex;align-items:center;gap:8px;padding:5px 2px;border-bottom:1px dotted var(--line);cursor:pointer;font-size:12px}
-.t-track:last-child{border-bottom:none}
-.t-track .no{width:18px;text-align:center;color:var(--ink2);font:10.5px/1 "Courier New",monospace;flex:none}
-.t-track.done .no{color:var(--ok);font-weight:700}
-.t-track .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.t-track.done .nm{color:var(--ink2)}
-.t-track .du{flex:none;color:var(--ink2);font:10.5px/1 "Courier New",monospace}
-.t-track:hover .nm{color:var(--accent-2)}
-.t-more{padding:5px 2px;color:var(--ink2);font-size:10.5px;text-align:center}
+.tcard .t-n{flex:1;min-width:0;font:600 14px/1.3 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tcard .t-sub{margin-top:3px;padding-left:29px;font-size:11px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .side-foot{padding:10px 18px 14px;border-top:1px solid var(--line);color:var(--ink2);font-size:11px;line-height:1.7}
 /* ===== 主区 ===== */
 #main{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
@@ -98,25 +78,11 @@ svg.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;str
 #banner{display:none;margin:12px 24px 0;padding:10px 14px;background:#FBEDD9;border:1px solid #E5C8A2;border-radius:9px;color:#7A4413;font-size:12.5px}
 #content{flex:1;overflow:auto;padding:18px 26px 128px;-webkit-overflow-scrolling:touch}
 .pane{display:none}
-/* ===== 磁带面板 ===== */
-.deck{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px 12px;box-shadow:var(--shadow);margin-bottom:16px}
-.deck-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.deck-flag{font:600 10px/1 var(--serif);letter-spacing:2px;color:#FBF3E2;background:var(--accent);border-radius:4px;padding:3px 6px;align-self:center}
+/* ===== 文件夹面板 ===== */
+.deck{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:16px}
+.deck-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .deck-top h2{margin:0;font:600 17px/1.3 var(--serif);letter-spacing:1px;word-break:break-all}
 .deck-side{margin-left:auto;color:var(--ink2);font-size:11.5px}
-.cassette{position:relative;max-width:440px;margin:2px auto 6px}
-.tape-svg{width:100%;display:block;filter:drop-shadow(0 6px 10px rgba(93,72,40,.1))}
-.tape-label{position:absolute;left:9%;right:9%;top:12%;height:28%;pointer-events:none}
-.tape-name{font:600 17px/1.35 var(--serif);letter-spacing:1.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#3A3021}
-.tape-sub{font-size:11px;color:#8A7A5E;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.reel{animation:reelspin 3.4s linear infinite;animation-play-state:paused;transform-box:view-box}
-.cassette.spinning .reel{animation-play-state:running}
-.cassette.spinning{animation:none}
-@keyframes reelspin{to{transform:rotate(360deg)}}
-.deckbar{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px dashed var(--line2);padding-top:10px;margin-top:2px;flex-wrap:wrap}
-.counter{display:flex;align-items:center;gap:8px}
-.counter span{font:600 15px/1 "Courier New",monospace;letter-spacing:2px;color:#F3E4C8;background:#2B2419;border-radius:6px;padding:6px 10px;box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
-.counter em{font-style:normal;font-size:10px;color:var(--ink2);letter-spacing:3px}
 .deck-actions{display:flex;gap:10px;flex-wrap:wrap}
 .deck-actions .btn{padding:7px 12px}
 .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--raise);color:var(--ink);border-radius:9px;padding:6px 11px;cursor:pointer;font-size:12.5px}
@@ -148,7 +114,7 @@ svg.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .empty{text-align:center;padding:56px 20px 40px;color:var(--ink2)}
 .empty h3{color:var(--ink);margin:14px 0 6px;font:600 19px/1.3 var(--serif);letter-spacing:2px}
 .empty p{font-size:12.5px;line-height:2}
-.empty-tape{width:132px;margin:0 auto;opacity:.85}
+.empty-ico{width:96px;margin:0 auto;color:var(--accent);opacity:.8}
 .empty .btn{margin-top:16px}
 /* ===== 账本（统计） ===== */
 .ledger{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
@@ -211,7 +177,7 @@ input:focus,select:focus{outline:2px solid #E4CBA4;border-color:var(--accent)}
 .key.main:hover{background:var(--accent-2)}
 .key.main svg{width:30px;height:30px}
 .key.main:active{transform:translateY(3px);box-shadow:none}
-/* 下一盘磁带键 */
+/* 下一个文件夹键 */
 .key.tape{border-color:var(--accent-2);color:var(--accent-2);background:var(--accent-soft)}
 .key.tape:hover{background:var(--accent);color:#FBF3E2}
 #pTime{font:11.5px/1 "Courier New",monospace;color:var(--ink2);white-space:nowrap;letter-spacing:.5px}
@@ -231,15 +197,9 @@ input:focus,select:focus{outline:2px solid #E4CBA4;border-color:var(--accent)}
 #dlgInput{width:100%;border:1px solid var(--line2);border-radius:9px;padding:9px 12px;font:inherit;margin-bottom:14px;background:#fff;color:var(--ink)}
 #dlgInput:focus{outline:2px solid #E4CBA4;border-color:var(--accent)}
 .dlg-b{display:flex;gap:10px;justify-content:flex-end}
-/* ===== 磁带抽屉堆叠（全局） ===== */
-.tcard-wrap{position:relative;margin-bottom:34px;z-index:1}
-.drawer-back{position:absolute;left:12px;right:12px;top:18px;height:100%;border:2px solid #3A3122;border-radius:12px;background:#DFD2B6;z-index:0;pointer-events:none;box-shadow:0 3px 8px rgba(43,36,25,.15)}
-.drawer-back2{position:absolute;left:6px;right:6px;top:9px;height:100%;border:2px solid #3A3122;border-radius:12px;background:#D4C5A6;z-index:0;pointer-events:none}
-.tcard-wrap:last-child{margin-bottom:8px}
-.t-tracks{display:none}
 @media (max-width:740px){
   body{flex-direction:column}
-  #side{display:none}   /* 手机端：侧栏整体隐藏，磁带列表动态注入磁带页 */
+  #side{display:none}   /* 手机端：侧栏整体隐藏，文件夹列表动态注入播放页 */
   #main{flex:1;min-height:0;display:flex;flex-direction:column}
   #mTop{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 4px}
   #mTop .brand h1{margin:0;font:600 18px/1.2 var(--serif);letter-spacing:2px}
@@ -253,11 +213,11 @@ input:focus,select:focus{outline:2px solid #E4CBA4;border-color:var(--accent)}
   #content{flex:1;overflow:auto;padding:0 14px 150px;display:flex;flex-direction:column}
   .pane{display:none;flex:1}
   .pane.on{display:block}
-  /* 磁带页：顶部放磁带堆叠（动态注入） + 下曲曲目 */
+  /* 播放页：顶部放文件夹列表（动态注入） + 下方曲目 */
   #mTapeZone{margin:10px 0 4px}
   #mTapeZone .brand{display:none}
   #mTapeZone #albumList{display:block;overflow:visible;padding:6px 0 12px;flex:none}
-  #mTapeZone .tcard-wrap{margin:0 auto 30px;max-width:420px}
+  #mTapeZone .tcard-wrap{margin:0 auto 10px;max-width:420px}
   #mTapeZone #addBtn{margin:8px 0 12px}
   #mTapeZone #addFilesBtn{margin:0 0 10px}
   #mTapeZone .side-foot{display:none}
@@ -284,7 +244,6 @@ input:focus,select:focus{outline:2px solid #E4CBA4;border-color:var(--accent)}
   #pLimit{display:none}
   #seek{flex:1 1 calc(100% - 84px);min-width:0;order:3}
   #btnLoop{order:4}
-  .counter em{display:none}
   #toast{bottom:110px}
   #content{padding-bottom:170px}
 }
@@ -308,13 +267,12 @@ input:focus,select:focus{outline:2px solid #E4CBA4;border-color:var(--accent)}
 <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19.5h16"/><path d="M7.5 15.5v-5M12 15.5V7M16.5 15.5v-7.5"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></symbol>
 <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9.5 7V5h5v2M7 7l1 13h8l1-13"/></symbol>
-<symbol id="i-tape" viewBox="0 0 40 26"><rect x="1.5" y="1.5" width="37" height="23" rx="4.5"/><circle cx="13" cy="12" r="4.4"/><circle cx="27" cy="12" r="4.4"/><path d="M5.5 21.5h29"/><path d="M10.5 21.5l2-4M29.5 21.5l-2-4"/></symbol>
 </defs></svg>
 
 <aside id="side">
   <div class="brand"><h1>熏听机</h1><small>熏听记录</small></div>
-  <div class="side-sub">一盘磁带 · 一段熏听</div>
-  <button id="addBtn"><svg class="ic"><use href="#i-plus"/></svg><span id="addBtnText">装入新磁带</span></button>
+  <div class="side-sub">一个文件夹 · 一段熏听</div>
+  <button id="addBtn"><svg class="ic"><use href="#i-plus"/></svg><span id="addBtnText">添加文件夹</span></button>
   <button id="addFilesBtn" style="display:none">选择音频文件（少量）</button>
   <div id="albumList"></div>
   <div class="side-foot">数据仅保存在本设备<br>不上传任何文件</div>
@@ -324,7 +282,7 @@ input:focus,select:focus{outline:2px solid #E4CBA4;border-color:var(--accent)}
   <div id="mTop"><div class="brand"><h1>熏听机</h1><small>熏听记录</small></div><div class="todayStat">今日 <b id="todayTopM">0 分钟</b> · 累计 <b id="totalTopM">0 分钟</b></div></div>
   <div id="topbar">
     <div class="tabs">
-      <button class="tab active" id="tab-play"><svg class="ic"><use href="#i-list"/></svg>磁带</button>
+      <button class="tab active" id="tab-play"><svg class="ic"><use href="#i-list"/></svg>文件夹</button>
       <button class="tab" id="tab-stats"><svg class="ic"><use href="#i-chart"/></svg>统计</button>
       <button class="tab" id="tab-sched"><svg class="ic"><use href="#i-clock"/></svg>定时</button>
     </div>
@@ -335,59 +293,26 @@ input:focus,select:focus{outline:2px solid #E4CBA4;border-color:var(--accent)}
   <div id="content">
     <section class="pane" id="pane-play">
       <div class="empty" id="emptyPlay">
-        <div class="empty-tape">
-          <svg viewBox="0 0 40 26" style="width:100%;fill:none;stroke:#2B2419;stroke-width:1.1">
-            <rect x="1.5" y="1.5" width="37" height="23" rx="4.5"/>
-            <circle cx="13" cy="12" r="4.4"/><circle cx="27" cy="12" r="4.4"/>
-            <path d="M5.5 21.5h29"/><path d="M10.5 21.5l2-4M29.5 21.5l-2-4"/>
+        <div class="empty-ico">
+          <svg viewBox="0 0 24 24" style="width:100%;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round">
+            <path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h4.2l2 2H19A1.5 1.5 0 0 1 20.5 9v8A1.5 1.5 0 0 1 19 18.5H5A1.5 1.5 0 0 1 3.5 17z"/>
+            <path d="M9 13.5h6M12 10.5v6"/>
           </svg>
         </div>
-        <h3 id="emptyTitle">还没有装入磁带</h3>
-        <p id="emptyDesc">选择一个本地文件夹，把它装进这台熏听机<br>支持 mp3 / m4a / aac / wav / flac / ogg / opus 等常见格式</p>
-        <button class="btn pri" id="emptyAdd"><svg class="ic"><use href="#i-plus"/></svg><span id="emptyAddText">装入第一盘磁带</span></button>
+        <h3 id="emptyTitle">还没有添加文件夹</h3>
+        <p id="emptyDesc">选择一个本地文件夹，开始熏听<br>支持 mp3 / m4a / aac / wav / flac / ogg / opus 等常见格式</p>
+        <button class="btn pri" id="emptyAdd"><svg class="ic"><use href="#i-plus"/></svg><span id="emptyAddText">添加第一个文件夹</span></button>
       </div>
       <div id="playBox" style="display:none">
         <div class="deck">
           <div class="deck-top">
-            <span class="deck-flag">A 面</span>
             <h2 id="albTitle"></h2>
             <span class="deck-side" id="albMeta"></span>
           </div>
-          <div class="cassette" id="cassette">
-            <svg class="tape-svg" viewBox="0 0 360 226" aria-hidden="true">
-              <rect x="4" y="4" width="352" height="218" rx="16" fill="#F7EDDA" stroke="#2B2419" stroke-width="2.5"/>
-              <rect x="16" y="16" width="328" height="194" rx="10" fill="none" stroke="#C9B99E" stroke-width="1"/>
-              <circle cx="28" cy="28" r="2.2" fill="#B9AB8F"/><circle cx="332" cy="28" r="2.2" fill="#B9AB8F"/>
-              <circle cx="28" cy="198" r="2.2" fill="#B9AB8F"/><circle cx="332" cy="198" r="2.2" fill="#B9AB8F"/>
-              <rect x="28" y="26" width="304" height="64" rx="6" fill="#FFFBF2" stroke="#C9B99E"/>
-              <rect x="28" y="104" width="304" height="86" rx="8" fill="#E9DFCB" stroke="#C9B99E"/>
-              <rect x="64" y="130" width="232" height="26" rx="13" fill="#8C4A22"/>
-              <g class="reel" style="transform-origin:118px 143px">
-                <circle cx="118" cy="143" r="34" fill="#FBF3E2" stroke="#2B2419" stroke-width="2"/>
-                <path d="M118 115v12M118 159v12M90 143h12M134 143h12" stroke="#2B2419" stroke-width="3"/>
-                <path d="M105 120l8 8M123 158l8 8M131 120l-8 8M113 158l-8 8" stroke="#B9AB8F" stroke-width="2"/>
-                <circle cx="118" cy="143" r="9" fill="#2B2419"/>
-              </g>
-              <g class="reel" style="transform-origin:242px 143px">
-                <circle cx="242" cy="143" r="34" fill="#FBF3E2" stroke="#2B2419" stroke-width="2"/>
-                <path d="M242 115v12M242 159v12M214 143h12M258 143h12" stroke="#2B2419" stroke-width="3"/>
-                <path d="M229 120l8 8M247 158l8 8M255 120l-8 8M237 158l-8 8" stroke="#B9AB8F" stroke-width="2"/>
-                <circle cx="242" cy="143" r="9" fill="#2B2419"/>
-              </g>
-              <rect x="140" y="198" width="80" height="7" rx="3.5" fill="#D8CBB2"/>
-            </svg>
-            <div class="tape-label">
-              <div class="tape-name" id="tapeName">未装入磁带</div>
-              <div class="tape-sub" id="tapeSub">选择一盘磁带，按下播放键</div>
-            </div>
-          </div>
-          <div class="deckbar">
-            <div class="counter"><span id="counter">00:00</span><em>计数器</em></div>
-            <div class="deck-actions">
-              <button class="btn" id="btnRescan"><svg class="ic"><use href="#i-refresh"/></svg>重新扫描</button>
-              <button class="btn" id="btnFromStart"><svg class="ic"><use href="#i-play"/></svg>从头播放</button>
-              <button class="btn" id="btnReset"><svg class="ic"><use href="#i-reset"/></svg>重置进度</button>
-            </div>
+          <div class="deck-actions" style="margin-top:12px;border-top:1px dashed var(--line2);padding-top:12px">
+            <button class="btn" id="btnRescan"><svg class="ic"><use href="#i-refresh"/></svg>重新扫描</button>
+            <button class="btn" id="btnFromStart"><svg class="ic"><use href="#i-play"/></svg>从头播放</button>
+            <button class="btn" id="btnReset"><svg class="ic"><use href="#i-reset"/></svg>重置进度</button>
           </div>
         </div>
         <div class="theader"><div>#</div><div>曲目</div><div>时长</div><div>已听</div><div>进度</div></div>
@@ -409,7 +334,11 @@ input:focus,select:focus{outline:2px solid #E4CBA4;border-color:var(--accent)}
         <div class="bars" id="barsBox"></div>
       </div>
       <div class="card">
-        <h3><svg class="ic"><use href="#i-tape"/></svg>按磁带统计</h3>
+        <h3><svg class="ic"><use href="#i-list"/></svg>完整收听记录</h3>
+        <div id="allDaysBox"></div>
+      </div>
+      <div class="card">
+        <h3><svg class="ic"><use href="#i-folder"/></svg>按文件夹统计</h3>
         <div id="albTableBox"></div>
       </div>
       <div class="card">
@@ -428,7 +357,7 @@ input:focus,select:focus{outline:2px solid #E4CBA4;border-color:var(--accent)}
           <label class="sw"><input type="checkbox" id="schedDailyEn"><i></i></label>
         </h3>
         <div class="frow"><span>开始时间</span><input type="time" id="schedDailyAt"></div>
-        <p class="hint">到点自动继续播放当前磁带（从上次进度续播）。需要本页面保持打开；错过时间不补播。</p>
+        <p class="hint">到点自动继续播放当前文件夹（从上次进度续播）。需要本页面保持打开；错过时间不补播。</p>
       </div>
       <div class="card">
         <h3><svg class="ic"><use href="#i-clock"/></svg>单次收听时长上限</h3>
@@ -447,7 +376,7 @@ input:focus,select:focus{outline:2px solid #E4CBA4;border-color:var(--accent)}
         <ul>
           <li>定时功能只在页面保持打开时生效。建议把本应用添加到手机主屏幕并保持页面在后台。</li>
           <li>浏览器限制自动出声：先用播放键手动播过一次之后，定时播放一般就能自动出声；若被拦截，页面会弹出提示，点一下播放即可。</li>
-          <li>重新打开页面后，若提示需要授权，点击左侧磁带即可恢复（统计与进度不会丢失）。</li>
+          <li>重新打开页面后，若提示需要授权，点击对应文件夹即可恢复（统计与进度不会丢失）。</li>
           <li>收听时长按真实时间累计，与倍速无关；数据全部存本机，不上传。</li>
         </ul>
       </div>
@@ -464,13 +393,7 @@ input:focus,select:focus{outline:2px solid #E4CBA4;border-color:var(--accent)}
     <button class="key" id="btnPrev" title="上一曲"><svg class="ic"><use href="#i-prev"/></svg></button>
     <button class="key main" id="btnPlay" title="播放 / 暂停"><svg class="ic" id="playIcon"><use href="#i-play"/></svg></button>
     <button class="key" id="btnNext" title="下一曲"><svg class="ic"><use href="#i-next"/></svg></button>
-    <button class="key tape" id="btnNextTape" title="下一盘磁带">
-      <svg viewBox="0 0 40 26" style="width:26px;height:17px;fill:none;stroke:currentColor;stroke-width:2">
-        <rect x="1.5" y="1.5" width="37" height="23" rx="4.5"/>
-        <circle cx="13" cy="12" r="4.4"/><circle cx="27" cy="12" r="4.4"/>
-        <path d="M5.5 21.5h29"/>
-      </svg>
-    </button>
+    <button class="key tape" id="btnNextTape" title="下一个文件夹"><svg class="ic" style="width:24px;height:24px"><use href="#i-folder"/></svg></button>
   </div>
   <div id="pTime">0:00 / 0:00</div>
   <input type="range" id="seek" min="0" max="1000" value="0" title="播放进度">
@@ -489,7 +412,7 @@ input:focus,select:focus{outline:2px solid #E4CBA4;border-color:var(--accent)}
 <input type="file" id="filePick" multiple style="display:none">
 <div id="dlgOv">
   <div class="dlg">
-    <div class="dlg-t">给这盘磁带走个名字</div>
+    <div class="dlg-t">给这个文件夹起个名字</div>
     <input id="dlgInput" type="text" maxlength="40" placeholder="例如：三年级英语">
     <div class="dlg-b"><button id="dlgCancel" class="btn">取消</button><button id="dlgOk" class="btn pri">确定</button></div>
   </div>
@@ -891,29 +814,22 @@ async function pumpDur(){
 function renderAlbums(){
   const box = $('albumList');
   if (albums.length === 0){
-    box.innerHTML = '<div style="padding:14px;color:var(--sub);font-size:12px">'+(HAS_DIR ? '暂无磁带，点上方按钮装入新磁带' : '暂无磁带，点上方按钮选择音频文件')+'</div>';
+    box.innerHTML = '<div style="padding:14px;color:var(--ink2);font-size:12px">'+(HAS_DIR ? '暂无文件夹，点上方按钮添加' : '暂无文件夹，点上方按钮选择音频文件')+'</div>';
     return;
   }
-  // 抽屉堆叠：当前播放磁带抽到最上层（首位），其余叠在后面
-  const sorted = albums.slice();
-  const curIdx2 = sorted.findIndex(a=>a.id === curAlbumId);
-  if (curIdx2 > 0) sorted.unshift(sorted.splice(curIdx2, 1)[0]);
-  box.innerHTML = sorted.map(a=>{
+  box.innerHTML = albums.map(a=>{
     const st = albumStats(a.id);
     const cnt = a.status === 'ready' ? (a.tracks ? a.tracks.length : 0) : (st.count || 0);
-    let sub = cnt + ' 首 · 累计 ' + fmtHM(st.totalSec);
+    let sub = cnt + ' 个音频 · 累计 ' + fmtHM(st.totalSec);
     if (a.status === 'scanning') sub = '扫描中…';
     else if (a.status === 'auth') sub = '需重新授权 · 点击恢复';
-    else if (a.status === 'missing') sub = '句柄丢失 · 请删除重加';
-    const more = a === sorted[sorted.length - 1] ? '' : '<span class="drawer-back"></span>' + (sorted.length > 2 ? '<span class="drawer-back2"></span>' : '');
+    else if (a.status === 'missing') sub = '内容丢失 · 请删除重加';
     const isCur = a.id === curAlbumId;
     return '<div class="tcard-wrap" data-id="'+a.id+'">'
-      + more
-      + '<div class="tcard-del" data-del="'+a.id+'"><svg class="ic"><use href="#i-x"/></svg><span>抽出</span></div>'
       + '<div class="tcard'+(isCur?' sel':'')+'" data-id="'+a.id+'">'
-      + '<div class="t-top"><span class="t-holes"><i></i><i></i></span><div class="t-n">'+esc(a.name)+'</div>'
-      + '<button class="t-del" data-del="'+a.id+'" title="删除磁带"><svg class="ic"><use href="#i-trash"/></svg></button></div>'
-      + '<div class="t-mid"><span class="t-reels"><i></i><i></i></span><div class="t-sub">'+esc(sub)+'</div><span class="t-rabbit"></span></div>'
+      + '<div class="t-top"><span class="t-ico"><svg class="ic" style="width:20px;height:20px"><use href="#i-folder"/></svg></span><div class="t-n">'+esc(a.name)+'</div>'
+      + '<button class="t-del" data-del="'+a.id+'" title="删除文件夹"><svg class="ic"><use href="#i-trash"/></svg></button></div>'
+      + '<div class="t-sub">'+esc(sub)+'</div>'
       + '</div>'
       + '</div>';
   }).join('');
@@ -924,7 +840,7 @@ function updateAlbMeta(){
   const st = albumStats(a.id);
   const known = (a.tracks||[]).reduce((s,t)=>s+(t.dur||0), 0);
   $('albMeta').textContent = '共 '+((a.tracks||[]).length)+' 个音频 · 已识别总时长 '+fmtHM(known)
-    + ' · 本专辑累计收听 '+fmtHM(st.totalSec);
+    + ' · 累计收听 '+fmtHM(st.totalSec);
 }
 function renderTracks(){
   const a = curAlbum();
@@ -951,7 +867,6 @@ function renderTracks(){
       + '</div>';
   }).join('');
   box.innerHTML = html;
-  updateCassette();
 }
 function updateCurrentRow(){
   const a = curAlbum();
@@ -988,6 +903,23 @@ function renderStats(){
       + '<i style="height:'+h+'px"></i>'
       + '<em>'+d.label+'</em></div>';
   }).join('');
+  /* 完整收听记录：全部历史天数，倒序展示，累计不限于近 7 天 */
+  const dayKeys = Object.keys(stats.byDay).sort().reverse();
+  const firstDay = dayKeys.length ? dayKeys[dayKeys.length - 1] : '';
+  let allHtml;
+  if (!dayKeys.length){
+    allHtml = '<p class="hint" style="margin:0">还没有收听数据。</p>';
+  } else {
+    allHtml = '<p class="hint" style="margin:0 0 8px">已记录 ' + dayKeys.length + ' 天，自 ' + firstDay + ' 起；上方「累计」包含全部历史。</p>'
+      + '<details class="det"><summary>展开每日明细（' + dayKeys.length + ' 天）</summary>';
+    for (const k of dayKeys){
+      const v = stats.byDay[k] || 0;
+      if (v <= 0) continue;
+      allHtml += '<div class="fx"><span class="fn">' + k + '</span><span class="fv">' + fmtHM(v) + '</span></div>';
+    }
+    allHtml += '</details>';
+  }
+  $('allDaysBox').innerHTML = allHtml;
   const ids = Object.keys(stats.albums);
   if (ids.length === 0){
     $('albTableBox').innerHTML = '<p class="hint" style="margin:0">还没有收听数据，去播放页添加内容开始吧。</p>';
@@ -1036,12 +968,12 @@ function switchTab(name){
     $('tab-'+t).classList.toggle('active', t === name);
     $('pane-'+t).style.display = t === name ? 'block' : 'none';
   }
-  // 手机端：把磁带列表放进磁带页（三整页切换），桌面端留在侧栏
+  // 手机端：把文件夹列表放进播放页（三整页切换），桌面端留在侧栏
   layoutMobile(name);
   if (name === 'stats') renderStats();
   if (name === 'sched') renderSched();
 }
-/* 手机端三整页：磁带列表注入磁带页顶部；统计/定时页独占全屏 */
+/* 手机端三整页：文件夹列表注入播放页顶部；统计/定时页独占全屏 */
 function layoutMobile(name){
   const isMobile = window.matchMedia('(max-width:740px)').matches;
   if (!isMobile) return;
@@ -1051,15 +983,14 @@ function layoutMobile(name){
     zone = document.createElement('div');
     zone.id = 'mTapeZone';
     const side = $('side');
-    // 把侧栏的有用节点移进磁带页
+    // 把侧栏的有用节点移进播放页
     playPane.insertBefore(zone, playPane.firstChild);
     zone.appendChild($('addBtn'));
     const afb = $('addFilesBtn');
     if (afb) zone.appendChild(afb);
     zone.appendChild($('albumList'));
   }
-  // 切到非磁带页时隐藏磁带区（页面由 pane 自身 display 控制，无需额外处理）
-  // 统计/定时页切换后回到顶部
+  // 切到其他页时回到顶部
   if (name !== 'play'){
     const c = $('content');
     if (c) c.scrollTop = 0;
@@ -1124,7 +1055,6 @@ function updatePlayerUI(){
   const loopTxt = { list:'列表循环', one:'单曲循环', none:'播完即停' };
   $('btnLoop').textContent = loopTxt[settings.loopMode] || '列表循环';
   updateLimitBadge();
-  updateCassette();
 }
 function updateLimitBadge(){
   const el = $('pLimit');
@@ -1212,21 +1142,21 @@ function nextIdx(a, dir){
   return i;
 }
 $('btnPlay').addEventListener('click', togglePlay);
-/* 下一盘磁带：跳到磁带列表的下一盘并从头播放 */
+/* 下一个文件夹：跳到列表的下一个并从头播放 */
 $('btnNextTape').addEventListener('click', async ()=>{
-  if (!albums.length){ toast('还没有装入磁带'); return; }
+  if (!albums.length){ toast('还没有添加文件夹'); return; }
   const i = albums.findIndex(a=>a.id === curAlbumId);
   const next = albums[(i + 1 + albums.length) % albums.length] || albums[0];
-  if (next.id === curAlbumId && albums.length === 1){ toast('只有这一盘磁带'); return; }
+  if (next.id === curAlbumId && albums.length === 1){ toast('只有这一个文件夹'); return; }
   if (next.status === 'auth'){
     const ok = await ensurePerm(next);
     if (!ok) return;
   }
-  if (next.status === 'missing' || !next.tracks || !next.tracks.length){ toast('「'+next.name+'」不可播放，换下一盘试试'); return; }
+  if (next.status === 'missing' || !next.tracks || !next.tracks.length){ toast('「'+next.name+'」不可播放，换下一个文件夹试试'); return; }
   curAlbumId = next.id;
   saveAll();
   renderAlbums();
-  toast('换带：' + next.name, 'ok');
+  toast('已切换：' + next.name);
   await playTrack(next, 0, false);
 });
 $('btnPrev').addEventListener('click', ()=>{
@@ -1418,15 +1348,14 @@ $('addBtn').addEventListener('click', addFolder);
 $('emptyAdd').addEventListener('click', addFolder);
 $('addFilesBtn').addEventListener('click', nativePickFiles);
 $('filePick').addEventListener('change', onFilesPicked);
-/* 磁带卡交互：点击 = 选中并进曲目；红色「抽出」= 删除（侧滑由专门手势层处理） */
+/* 文件夹卡交互：点击 = 选中；垃圾桶按钮 = 删除 */
 $('albumList').addEventListener('click', async e=>{
-  if (window.__tapeSwiped && window.__tapeSwiped()) return;  // 侧滑刚触发，忽略合成点击
   const del = e.target.closest('[data-del]');
   if (del){
     const id = del.getAttribute('data-del');
     const a = getAlbum(id);
     if (!a) return;
-    if (!confirm('抽出磁带「'+a.name+'」？\n将删除该磁带的收听统计与播放进度，音频文件不受影响。')) return;
+    if (!confirm('删除文件夹「'+a.name+'」？\n将删除该文件夹的收听统计与播放进度，音频文件不受影响。')) return;
     const idx = albums.indexOf(a);
     if (idx >= 0) albums.splice(idx, 1);
     delete stats.albums[id];
@@ -1457,85 +1386,14 @@ $('albumList').addEventListener('click', async e=>{
     const ok = await ensurePerm(a);
     if (!ok) return;
   }
-  if (a.status === 'missing'){ toast(a.kind === 'files' ? '该磁带的音频缓存丢失，请删除后重新选择' : '该磁带句柄丢失，请删除后重新添加'); return; }
-  curAlbumId = a.id;          // 抽到最上层，曲目在下方磁带页选
+  if (a.status === 'missing'){ toast(a.kind === 'files' ? '该文件夹的音频缓存丢失，请删除后重新选择' : '该文件夹句柄丢失，请删除后重新添加'); return; }
+  curAlbumId = a.id;          // 选中该文件夹，曲目在下方选择
   saveAll();
   renderAlbums(); renderTracks(); switchTab('play');
   setTimeout(()=>{ const sel = document.querySelector('.tcard.sel'); if (sel) sel.scrollIntoView({block: 'nearest'}); }, 50);
   queueDurations();
 });
-/* 磁带卡侧滑抽出：向右拖露出删除区，拖过 60px 直接触发删除确认 */
-(function(){
-  const box = $('albumList');
-  let dragCard = null, startX = 0, startY = 0, curDX = 0, horizontal = null;
-  let justSwiped = false;   // 刚发生侧滑，拦截随后合成的 click
-  window.__tapeSwiped = ()=> justSwiped;
-  function reset(){
-    if (dragCard){
-      dragCard.style.transform = '';
-      if (dragCard.parentElement) dragCard.parentElement.classList.remove('dragging');
-    }
-    dragCard = null; curDX = 0; horizontal = null;
-  }
-  box.addEventListener('pointerdown', e=>{
-    const card = e.target.closest('.tcard');
-    if (!card) return;
-    dragCard = card;
-    startX = e.clientX; startY = e.clientY; curDX = 0; horizontal = null;
-  });
-  box.addEventListener('pointermove', e=>{
-    if (!dragCard) return;
-    const dx = e.clientX - startX, dy = e.clientY - startY;
-    if (horizontal === null && (Math.abs(dx) > 10 || Math.abs(dy) > 10)){
-      horizontal = Math.abs(dx) > Math.abs(dy);
-    }
-    if (!horizontal) return;
-    curDX = Math.max(0, Math.min(96, dx));
-    dragCard.style.transform = 'translateX(' + curDX + 'px)';
-    dragCard.parentElement.classList.toggle('dragging', curDX > 20);
-    if (e.cancelable) e.preventDefault();
-  });
-  box.addEventListener('pointerup', async e=>{
-    if (!dragCard) return;
-    const wrap = dragCard.parentElement;
-    const id = dragCard.getAttribute('data-id');
-    if (horizontal && curDX > 60){
-      justSwiped = true;
-      setTimeout(()=>{ justSwiped = false; }, 400);
-      reset();
-      // 直接执行删除确认流程
-      const a = getAlbum(id);
-      if (a && confirm('抽出磁带「'+a.name+'」？\n将删除该磁带的收听统计与播放进度，音频文件不受影响。')){
-        const idx = albums.indexOf(a);
-        if (idx >= 0) albums.splice(idx, 1);
-        delete stats.albums[id];
-        if (a.kind === 'files'){ try{ await idbDel('files:'+id); }catch(err){} }
-        if (a.kind === 'native'){
-          try{ await idbDel('files:'+id); }catch(err){}
-          const FI = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.FolderImport;
-          if (FI){ try{ await FI.removeAlbum({ albumId: id }); }catch(err){} }
-        }
-        if (curAlbumId === id){
-          audio.pause();
-          if (curUrl){ URL.revokeObjectURL(curUrl); curUrl = ''; }
-          audio.removeAttribute('src');
-          curIdx = -1;
-          curAlbumId = albums.length ? albums[0].id : '';
-        }
-        await persistHandles();
-        saveAll();
-        renderAlbums(); renderTracks(); updateTopbar(); updatePlayerUI();
-      }
-      return;
-    }
-    if (horizontal){
-      justSwiped = true;
-      setTimeout(()=>{ justSwiped = false; }, 300);
-    }
-    reset();
-  });
-  box.addEventListener('pointercancel', reset);
-})();
+/* 文件夹卡侧滑手势已移除，仅保留右上角删除按钮 */
 $('trackList').addEventListener('click', e=>{
   const row = e.target.closest('.trow');
   if (!row) return;
@@ -1615,13 +1473,13 @@ $('clearBtn').addEventListener('click', ()=>{
   if (IS_NATIVE){
     $('addBtnText').textContent = '导入文件夹';
     $('emptyAddText').textContent = '导入第一个文件夹';
-    $('emptyTitle').textContent = '还没有专辑';
+    $('emptyTitle').textContent = '还没有文件夹';
     $('emptyDesc').innerHTML = '点击下方按钮选择手机上的一个文件夹<br>会自动扫描其中（含子文件夹）的所有音频并复制到应用内<br>支持 mp3 / m4a / aac / wav / flac / ogg / opus 等常见格式';
     $('addFilesBtn').style.display = 'block';
   } else if (!HAS_DIR){
     $('addBtnText').textContent = '选择音频文件';
     $('emptyAddText').textContent = '选择音频文件';
-    $('emptyTitle').textContent = '还没有歌单';
+    $('emptyTitle').textContent = '还没有文件夹';
     $('emptyDesc').innerHTML = '点击下方按钮，从设备中选择音频文件（可一次多选）<br>选择后会缓存到本应用，之后无需重复选择<br>支持 mp3 / m4a / aac / wav / flac / ogg / opus 等常见格式';
   }
   if (!('showDirectoryPicker' in window) && window.isSecureContext !== true){
@@ -1659,8 +1517,17 @@ $('clearBtn').addEventListener('click', ()=>{
   const saved = LS.get('xt.current', '');
   if (saved && getAlbum(saved)) curAlbumId = saved;
   else if (albums.length) curAlbumId = albums[0].id;
+  /* 统计自愈：累计时长不得小于全部每日记录之和（修复累计数据意外丢失） */
+  (function repairStats(){
+    let sum = 0;
+    for (const k in stats.byDay) sum += stats.byDay[k] || 0;
+    if (sum > (stats.totalSec || 0) && sum > 0){
+      stats.totalSec = sum;
+      LS.set('xt.stats', stats);
+    }
+  })();
   renderAlbums(); renderTracks(); renderStats(); renderSched();
-  switchTab('play');   // 内部会调 layoutMobile（手机端注入磁带列表到磁带页）
+  switchTab('play');   // 内部会调 layoutMobile（手机端注入文件夹列表到播放页）
   updateTopbar(); updatePlayerUI();
   queueDurations();
   setupMediaSessionHandlers();
@@ -1670,24 +1537,6 @@ $('clearBtn').addEventListener('click', ()=>{
   }
 })();
 
-/* ============ 磁带视觉 ============ */
-function updateCassette(){
-  const a = curAlbum();
-  const t = a && curIdx >= 0 && a.tracks ? a.tracks[curIdx] : null;
-  const cass = document.getElementById('cassette');
-  if (cass) cass.classList.toggle('spinning', !!playing());
-  const tn = document.getElementById('tapeName');
-  if (tn) tn.textContent = (a && a.status === 'ready') ? a.name : '未装入磁带';
-  const ts = document.getElementById('tapeSub');
-  if (ts) ts.textContent = t ? ('A 面 · 第 ' + (curIdx + 1) + ' 首 · ' + stripExt(t.name)) : (a && a.status === 'ready' ? '按下播放键开始熏听' : '选择一盘磁带，按下播放键');
-  const c = document.getElementById('counter');
-  if (c){
-    let sec = 0;
-    if (audio.src && !audio.paused){ sec = audio.currentTime || 0; }
-    else if (t && t.pos){ sec = t.pos; }
-    c.textContent = pad2(Math.floor(sec/60)) + ':' + pad2(Math.floor(sec%60));
-  }
-}
 </script>
 </body>
 </html>
