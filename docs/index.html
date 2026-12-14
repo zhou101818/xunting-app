@@ -221,6 +221,13 @@ input:focus,select:focus{outline:2px solid #E4CBA4;border-color:var(--accent)}
   #mTapeZone #addBtn{margin:8px 0 12px}
   #mTapeZone #addFilesBtn{margin:0 0 10px}
   #mTapeZone .side-foot{display:none}
+  #mTapeZone.onlyCur .tcard-wrap{display:none}
+  #mTapeZone.onlyCur .tcard-wrap.cur{display:block}
+  #mTapeZone.onlyCur #addBtn{display:none}
+  #mTapeZone.onlyCur #addFilesBtn{display:none}
+  #playBox .deck{display:none}
+  #mTapeZone .deck-actions{margin:2px 0 12px}
+  .fold-toggle{width:100%;margin:0 0 12px;border:1px dashed var(--line2);background:transparent;color:var(--ink2);border-radius:9px;padding:8px 10px;font-size:12px;cursor:pointer;text-align:center}
   .empty{padding:40px 16px 20px}
   .side-foot{display:none}
   #topbar{padding:8px 14px 0}
@@ -230,7 +237,7 @@ input:focus,select:focus{outline:2px solid #E4CBA4;border-color:var(--accent)}
   #content{padding:12px 14px 150px}
   .deck{padding:12px 12px 8px}
   .deck-side{display:none}
-  .theader,.trow{grid-template-columns:30px minmax(0,1fr) 52px 92px;padding:9px 8px}
+  .theader,.trow{grid-template-columns:30px minmax(0,1fr) 44px 70px;gap:8px;padding:9px 8px}
   .theader div:nth-child(4),.t-listen{display:none}
   .st th:nth-child(4),.st td:nth-child(4){display:none}
   #player{left:0;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));flex-wrap:wrap;row-gap:6px}
@@ -616,6 +623,7 @@ async function addFolderByDir(){
   await persistHandles();
   saveAll();
   renderAlbums(); renderTracks(); switchTab('play');
+  collapseFoldOnMobile();
   await scanAlbum(a);
 }
 function pickFiles(){
@@ -662,6 +670,7 @@ async function importPickedFiles(picked){
   try{ await idbSet('files:'+id, files); }catch(err){ toast('本地缓存音频索引失败：'+err.message); }
   saveAll();
   renderAlbums(); renderTracks(); switchTab('play');
+  collapseFoldOnMobile();
   await finalizeScan(a, files);
 }
 async function onFilesPicked(e){
@@ -729,6 +738,7 @@ async function nativeImportFolder(){
   albumStats(albumId).name = name;
   saveAll();
   renderAlbums(); renderTracks(); switchTab('play');
+  collapseFoldOnMobile();
   await finalizeScan(a, files);
   toast('已导入 ' + files.length + ' 个音频');
 }
@@ -825,7 +835,7 @@ function renderAlbums(){
     else if (a.status === 'auth') sub = '需重新授权 · 点击恢复';
     else if (a.status === 'missing') sub = '内容丢失 · 请删除重加';
     const isCur = a.id === curAlbumId;
-    return '<div class="tcard-wrap" data-id="'+a.id+'">'
+    return '<div class="tcard-wrap'+(isCur?' cur':'')+'" data-id="'+a.id+'">'
       + '<div class="tcard'+(isCur?' sel':'')+'" data-id="'+a.id+'">'
       + '<div class="t-top"><span class="t-ico"><svg class="ic" style="width:20px;height:20px"><use href="#i-folder"/></svg></span><div class="t-n">'+esc(a.name)+'</div>'
       + '<button class="t-del" data-del="'+a.id+'" title="删除文件夹"><svg class="ic"><use href="#i-trash"/></svg></button></div>'
@@ -973,6 +983,33 @@ function switchTab(name){
   if (name === 'stats') renderStats();
   if (name === 'sched') renderSched();
 }
+/* 手机端：选中文件夹后列表自动收起，只留当前文件夹，曲目紧跟其下 */
+let foldCollapsed = false;
+function applyFoldCollapse(v){
+  const usable = albums.length > 1 && !!getAlbum(curAlbumId);
+  foldCollapsed = !!v && usable;
+  const zone = $('mTapeZone');
+  if (zone) zone.classList.toggle('onlyCur', foldCollapsed);
+  const t = $('foldToggle');
+  if (t){
+    t.style.display = albums.length > 1 ? 'block' : 'none';
+    t.textContent = foldCollapsed ? ('展开全部文件夹（' + albums.length + '）') : '收起文件夹列表';
+  }
+  const da = document.querySelector('#mTapeZone .deck-actions');
+  if (da) da.style.display = albums.length ? '' : 'none';
+}
+function collapseFoldOnMobile(){
+  if (!window.matchMedia('(max-width:740px)').matches) return;
+  applyFoldCollapse(true);
+  const c = $('content');
+  const th = document.querySelector('.theader');
+  if (c && th){
+    const delta = th.getBoundingClientRect().top - c.getBoundingClientRect().top;
+    c.scrollTop = Math.max(0, c.scrollTop + delta - 6);
+  } else if (c){
+    c.scrollTop = 0;
+  }
+}
 /* 手机端三整页：文件夹列表注入播放页顶部；统计/定时页独占全屏 */
 function layoutMobile(name){
   const isMobile = window.matchMedia('(max-width:740px)').matches;
@@ -989,7 +1026,16 @@ function layoutMobile(name){
     const afb = $('addFilesBtn');
     if (afb) zone.appendChild(afb);
     zone.appendChild($('albumList'));
+    const tg = document.createElement('button');
+    tg.id = 'foldToggle';
+    tg.className = 'fold-toggle';
+    tg.style.display = 'none';
+    tg.addEventListener('click', ()=>applyFoldCollapse(!foldCollapsed));
+    zone.appendChild(tg);
+    const da = document.querySelector('#playBox .deck-actions');
+    if (da) zone.appendChild(da);
   }
+  applyFoldCollapse(foldCollapsed);
   // 切到其他页时回到顶部
   if (name !== 'play'){
     const c = $('content');
@@ -1375,6 +1421,7 @@ $('albumList').addEventListener('click', async e=>{
     await persistHandles();
     saveAll();
     renderAlbums(); renderTracks(); updateTopbar(); updatePlayerUI();
+    applyFoldCollapse(foldCollapsed);
     return;
   }
   const card = e.target.closest('.tcard');
@@ -1390,7 +1437,7 @@ $('albumList').addEventListener('click', async e=>{
   curAlbumId = a.id;          // 选中该文件夹，曲目在下方选择
   saveAll();
   renderAlbums(); renderTracks(); switchTab('play');
-  setTimeout(()=>{ const sel = document.querySelector('.tcard.sel'); if (sel) sel.scrollIntoView({block: 'nearest'}); }, 50);
+  collapseFoldOnMobile();
   queueDurations();
 });
 /* 文件夹卡侧滑手势已移除，仅保留右上角删除按钮 */
